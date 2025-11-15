@@ -1,6 +1,3 @@
-/**
- * Base Controller Class for common controller operations
- */
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { sendSuccess, sendCreated, sendNoContent } from '../utils/response.js';
 
