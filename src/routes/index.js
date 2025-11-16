@@ -6,6 +6,10 @@ import express from 'express';
 import { readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import productRoutes from "./product/product.routes.js";
+import categoryRoutes from "./product/category.routes.js";
+import inventoryRoutes from "./product/inventory.routes.js";
+import orderRoutes from "./order/order.routes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -33,5 +37,11 @@ const registerRoutes = async () => {
 
 // Register routes immediately
 await registerRoutes();
+
+// Manually mount subfolder routes
+router.use("/products", productRoutes);
+router.use("/categories", categoryRoutes);
+router.use("/inventory", inventoryRoutes);
+router.use("/orders", orderRoutes);
 
 export default router;
