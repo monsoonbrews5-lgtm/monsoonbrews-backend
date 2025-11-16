@@ -62,15 +62,14 @@ export const registerAdmin = async (data) => {
 export const loginAdmin = async (data) => {
   const { email, password } = data;
 
+  // check if admin exists and if not then Admin not found and if exists but invalid then Invalid email or password 
+
   const admin = await Admin.findOne({ where: { email } });
 
   if (!admin) {
-    throw new UnauthorizedError("Invalid email or password");
+    throw new UnauthorizedError("Admin not found");
   }
 
-  if (!admin.is_active) {
-    throw new UnauthorizedError("Admin account is inactive");
-  }
 
   const isMatch = await comparePassword(password, admin.password_hash);
   if (!isMatch) {
